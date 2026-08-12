@@ -1,0 +1,119 @@
+/* ==========================================================================
+   Knowledge Base Platform & Documentation Article CSS
+   ========================================================================== */
+
+.kb-hero {
+  background: linear-gradient(135deg, var(--primary-900) 0%, var(--primary-700) 100%);
+  color: #ffffff;
+  padding: 3rem 2rem;
+  border-radius: var(--radius-xl);
+  text-align: center;
+  margin-bottom: 2rem;
+}
+.kb-hero h1 {
+  font-size: 2.25rem;
+  font-weight: 800;
+  margin-bottom: 0.75rem;
+}
+.kb-hero p {
+  color: var(--primary-200);
+  max-width: 600px;
+  margin: 0 auto 1.5rem auto;
+}
+
+.kb-search-box {
+  max-width: 540px;
+  margin: 0 auto;
+  position: relative;
+}
+.kb-search-box input {
+  padding-left: 2.75rem;
+  height: 48px;
+  font-size: 1rem;
+  border-radius: var(--radius-full);
+  box-shadow: var(--shadow-lg);
+}
+
+.kb-categories-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 1.25rem;
+  margin-bottom: 2.5rem;
+}
+
+.category-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+/* Article Reading View */
+.article-layout {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  gap: 2rem;
+}
+@media (max-width: 900px) {
+  .article-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+.article-toc {
+  position: sticky;
+  top: 80px;
+  height: fit-content;
+  border-right: 1px solid var(--border-color);
+  padding-right: 1rem;
+}
+
+.article-content {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-xl);
+  padding: 2.5rem;
+}
+
+.article-content h1 { font-size: 2rem; margin-bottom: 0.5rem; }
+.article-content h2 { font-size: 1.4rem; margin: 1.5rem 0 0.75rem 0; border-bottom: 1px solid var(--border-color); padding-bottom: 0.25rem; }
+.article-content h3 { font-size: 1.15rem; margin: 1.25rem 0 0.5rem 0; }
+.article-content p { margin-bottom: 1rem; color: var(--text-main); }
+
+.article-content pre {
+  background: #0f172a;
+  color: #f8fafc;
+  padding: 1.25rem;
+  border-radius: var(--radius-md);
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  margin: 1rem 0;
+  position: relative;
+}
+
+.copy-code-btn {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  background: rgba(255, 255, 255, 0.15);
+  color: #fff;
+  border: none;
+  border-radius: var(--radius-sm);
+  padding: 0.2rem 0.5rem;
+  font-size: 0.75rem;
+  cursor: pointer;
+}
+.copy-code-btn:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.article-feedback-box {
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 2.5rem;
+}

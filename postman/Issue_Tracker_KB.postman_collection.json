@@ -1,0 +1,176 @@
+{
+  "info": {
+    "_postman_id": "nexus-issue-tracker-kb-v1",
+    "name": "Nexus Issue Tracker & Knowledge Base System API",
+    "description": "Comprehensive Postman API collection covering Authentication, Users, Issues, Comments, Attachments, Knowledge Base, Dashboard Stats, and Universal Search.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://127.0.0.1:8000/api", "type": "string" },
+    { "key": "accessToken", "value": "", "type": "string" },
+    { "key": "refreshToken", "value": "", "type": "string" }
+  ],
+  "item": [
+    {
+      "name": "Authentication",
+      "item": [
+        {
+          "name": "Login (Admin)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"admin@nexus.io\",\n  \"password\": \"Password123!\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/auth/login/", "host": ["{{baseUrl}}"], "path": ["auth", "login", ""] }
+          }
+        },
+        {
+          "name": "Token Refresh",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"refresh\": \"{{refreshToken}}\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/auth/refresh/", "host": ["{{baseUrl}}"], "path": ["auth", "refresh", ""] }
+          }
+        },
+        {
+          "name": "Get Current User (Me)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+            "url": { "raw": "{{baseUrl}}/auth/me/", "host": ["{{baseUrl}}"], "path": ["auth", "me", ""] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Issues Workspace",
+      "item": [
+        {
+          "name": "List Issues",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+            "url": { "raw": "{{baseUrl}}/issues/?status=open&priority=critical", "host": ["{{baseUrl}}"], "path": ["issues", ""], "query": [{"key": "status", "value": "open"}, {"key": "priority", "value": "critical"}] }
+          }
+        },
+        {
+          "name": "Create Issue",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{accessToken}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"API Gateway 502 Bad Gateway under traffic spikes\",\n  \"description\": \"Upstream services timing out during peak load periods.\",\n  \"priority\": \"critical\",\n  \"category_id\": 1\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/issues/", "host": ["{{baseUrl}}"], "path": ["issues", ""] }
+          }
+        },
+        {
+          "name": "Change Issue Status",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{accessToken}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"resolved\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/issues/1/change-status/", "host": ["{{baseUrl}}"], "path": ["issues", "1", "change-status", ""] }
+          }
+        },
+        {
+          "name": "Convert Resolved Issue to KB Article",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+            "url": { "raw": "{{baseUrl}}/issues/3/convert-to-kb/", "host": ["{{baseUrl}}"], "path": ["issues", "3", "convert-to-kb", ""] }
+          }
+        },
+        {
+          "name": "Issue Activity Timeline",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+            "url": { "raw": "{{baseUrl}}/issues/1/timeline/", "host": ["{{baseUrl}}"], "path": ["issues", "1", "timeline", ""] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Knowledge Base",
+      "item": [
+        {
+          "name": "List Articles",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+            "url": { "raw": "{{baseUrl}}/kb/articles/", "host": ["{{baseUrl}}"], "path": ["kb", "articles", ""] }
+          }
+        },
+        {
+          "name": "Live KB Suggestions",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+            "url": { "raw": "{{baseUrl}}/kb/articles/suggest/?q=database connection", "host": ["{{baseUrl}}"], "path": ["kb", "articles", "suggest", ""], "query": [{"key": "q", "value": "database connection"}] }
+          }
+        },
+        {
+          "name": "Feedback Vote on Article",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{accessToken}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"vote\": \"helpful\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/kb/articles/1/feedback/", "host": ["{{baseUrl}}"], "path": ["kb", "articles", "1", "feedback", ""] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Dashboard & Search",
+      "item": [
+        {
+          "name": "Dashboard Stats KPIs",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+            "url": { "raw": "{{baseUrl}}/dashboard/stats/", "host": ["{{baseUrl}}"], "path": ["dashboard", "stats", ""] }
+          }
+        },
+        {
+          "name": "Team Workload Metrics",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+            "url": { "raw": "{{baseUrl}}/dashboard/team-workload/", "host": ["{{baseUrl}}"], "path": ["dashboard", "team-workload", ""] }
+          }
+        },
+        {
+          "name": "Global Search",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{accessToken}}" }],
+            "url": { "raw": "{{baseUrl}}/search/?q=authentication", "host": ["{{baseUrl}}"], "path": ["search", ""], "query": [{"key": "q", "value": "authentication"}] }
+          }
+        }
+      ]
+    }
+  ]
+}

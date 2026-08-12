@@ -1,0 +1,9 @@
+INFO 2026-08-13 01:36:19,242 autoreload 19296 4084 Watching for file changes with StatReloader
+INFO 2026-08-13 01:36:55,671 basehttp 19296 9464 "GET /api/schema/ HTTP/1.1" 200 76783
+INFO 2026-08-13 01:38:06,503 autoreload 9640 11916 Watching for file changes with StatReloader
+INFO 2026-08-13 01:39:48,251 basehttp 19296 3932 "OPTIONS /api/auth/login/ HTTP/1.1" 200 0
+INFO 2026-08-13 01:39:49,743 views 19296 3932 User logged in: admin@nexus.io
+INFO 2026-08-13 01:39:49,764 basehttp 19296 3932 "POST /api/auth/login/ HTTP/1.1" 200 994
+INFO 2026-08-13 01:39:49,774 basehttp 19296 3932 "OPTIONS /api/dashboard/stats/ HTTP/1.1" 200 0
+INFO 2026-08-13 01:39:49,806 basehttp 19296 3932 "GET /api/dashboard/stats/ HTTP/1.1" 200 5374
+INFO 2026-08-13 01:40:00,322 basehttp 19296 3932 "GET /api/dashboard/stats/ HTTP/1.1" 200 5374

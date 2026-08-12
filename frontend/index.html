@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nexus — Designed & Developed by Falguni</title>
+  
+  <!-- Fonts & Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  
+  <!-- ApexCharts CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
+
+  <!-- Design System & Component CSS -->
+  <link rel="stylesheet" href="assets/css/design-system.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/dashboard.css">
+  <link rel="stylesheet" href="assets/css/issues.css">
+  <link rel="stylesheet" href="assets/css/knowledge.css">
+  <link rel="stylesheet" href="assets/css/command-palette.css">
+</head>
+<body style="display: flex; flex-direction: column; min-height: 100vh;">
+
+  <!-- Top SaaS Header Bar -->
+  <header style="height: var(--header-height); background: var(--bg-surface); border-bottom: 1px solid var(--border-color); display: flex; align-items: center; justify-content: space-between; padding: 0 1.5rem; position: sticky; top: 0; z-index: 50;">
+    <!-- Logo & Nav Links -->
+    <div style="display: flex; align-items: center; gap: 2rem;">
+      <a href="#dashboard" style="display: flex; align-items: center; gap: 0.6rem; text-decoration: none;">
+        <div style="width: 34px; height: 34px; background: linear-gradient(135deg, #6366f1, #8b5cf6); border-radius: 8px; display: flex; align-items: center; justify-content: center; color: #fff; font-weight: 800; font-size: 1.1rem; box-shadow: 0 2px 8px rgba(99,102,241,0.4);">N</div>
+        <div style="display: flex; flex-direction: column;">
+          <span style="font-weight: 800; font-size: 1.15rem; color: var(--text-main); letter-spacing: -0.02em; line-height: 1.1;">Nexus <span style="font-size: 0.7rem; font-weight: 700; background: var(--primary-100); color: var(--primary-700); padding: 0.15rem 0.4rem; border-radius: 4px; margin-left: 0.25rem;">SaaS</span></span>
+          <span style="font-size: 0.68rem; font-weight: 600; color: var(--primary-600);">Designed & Developed by Falguni</span>
+        </div>
+      </a>
+
+      <nav style="display: flex; gap: 0.5rem;" id="main-nav">
+        <a href="#dashboard" class="btn btn-subtle btn-sm nav-link active" data-page="dashboard"><i class="bi bi-speedometer2"></i> Dashboard</a>
+        <a href="#issues" class="btn btn-subtle btn-sm nav-link" data-page="issues"><i class="bi bi-kanban"></i> Issue Workspace</a>
+        <a href="#knowledge" class="btn btn-subtle btn-sm nav-link" data-page="knowledge"><i class="bi bi-journal-text"></i> Knowledge Base</a>
+        <a href="#productivity" class="btn btn-subtle btn-sm nav-link" data-page="productivity"><i class="bi bi-graph-up"></i> Team Analytics</a>
+      </nav>
+    </div>
+
+    <!-- Right Controls & Search -->
+    <div style="display: flex; align-items: center; gap: 0.75rem;">
+      <!-- Command Palette Trigger button -->
+      <button class="btn btn-secondary btn-sm" id="btn-command-palette-trigger" style="color: var(--text-muted);">
+        <i class="bi bi-search"></i>
+        <span>Search or command...</span>
+        <kbd class="command-shortcut" style="margin-left: 0.5rem;">Ctrl K</kbd>
+      </button>
+
+      <!-- Create Issue Quick Action -->
+      <button class="btn btn-primary btn-sm" id="btn-create-issue-trigger">
+        <i class="bi bi-plus-lg"></i> Create Issue
+      </button>
+
+      <!-- Dark Mode Toggle -->
+      <button class="btn btn-subtle btn-sm" id="theme-toggle-btn" title="Toggle Light/Dark Theme">
+        <i class="bi bi-moon-stars" id="theme-icon"></i>
+      </button>
+
+      <!-- User Dropdown Profile -->
+      <div style="display: flex; align-items: center; gap: 0.5rem; border-left: 1px solid var(--border-color); padding-left: 0.75rem;" id="user-profile-badge">
+        <img id="user-avatar-img" src="https://ui-avatars.com/api/?name=Falguni+Patel&background=6366f1&color=fff" style="width: 32px; height: 32px; border-radius: 50%; object-fit: cover;">
+        <div style="font-size: 0.8rem; display: flex; flex-direction: column;">
+          <span id="user-display-name" style="font-weight: 600; line-height: 1.1;">Falguni Patel</span>
+          <span id="user-role-name" style="color: var(--primary-600); font-size: 0.7rem; font-weight: 700; text-transform: uppercase;">ADMIN & DESIGNER</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main View Router Container -->
+  <main id="app-container" style="flex: 1;">
+    <!-- View content dynamically rendered by JavaScript router -->
+  </main>
+
+  <!-- SaaS Footer -->
+  <footer style="background: var(--bg-surface); border-top: 1px solid var(--border-color); padding: 0.85rem 1.5rem; font-size: 0.8rem; color: var(--text-muted); display: flex; align-items: center; justify-content: space-between;">
+    <div>
+      <strong>Nexus Issue Tracker & Knowledge Base System</strong> — Production-Ready SaaS Platform
+    </div>
+    <div>
+      <span style="display: inline-flex; align-items: center; gap: 0.35rem; background: var(--primary-50); color: var(--primary-700); padding: 0.25rem 0.75rem; border-radius: 9999px; font-weight: 600;">
+        <i class="bi bi-code-slash"></i> Designed & Developed by <strong>Falguni</strong>
+      </span>
+    </div>
+  </footer>
+
+  <!-- Command Palette Modal (Ctrl + K) -->
+  <div class="command-palette-backdrop" id="command-palette-backdrop">
+    <div class="command-palette-box">
+      <div class="command-palette-input-wrapper">
+        <i class="bi bi-search" style="font-size: 1.2rem; color: var(--text-muted);"></i>
+        <input type="text" id="command-palette-input" placeholder="Type a command or search issues, articles..." autocomplete="off">
+        <span class="command-shortcut">ESC</span>
+      </div>
+      <div class="command-palette-results" id="command-palette-results">
+        <!-- Rendered by command-palette.js -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Create Issue Slide-over Modal -->
+  <div class="modal-backdrop" id="modal-create-issue">
+    <div class="modal-dialog" style="max-width: 760px;">
+      <div class="modal-header">
+        <h3 style="font-size: 1.15rem; font-weight: 700;"><i class="bi bi-plus-circle" style="color: var(--primary-600);"></i> Create New Support Ticket / Issue</h3>
+        <button class="btn btn-subtle btn-sm modal-close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <form id="form-create-issue">
+          <div style="display: grid; grid-template-columns: 1fr 280px; gap: 1.5rem;">
+            <!-- Left Inputs -->
+            <div>
+              <div class="form-group">
+                <label class="form-label">Issue Title *</label>
+                <input type="text" id="create-issue-title" class="form-control" placeholder="e.g. Database connection timeout in production" required>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">Detailed Description *</label>
+                <textarea id="create-issue-description" class="form-control" rows="5" placeholder="Describe the problem, steps to reproduce, and error logs..." required></textarea>
+              </div>
+
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                <div class="form-group">
+                  <label class="form-label">Category</label>
+                  <select id="create-issue-category" class="form-control">
+                    <!-- Populated dynamically -->
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Priority</label>
+                  <select id="create-issue-priority" class="form-control">
+                    <option value="critical">🔴 Critical</option>
+                    <option value="high">🟠 High</option>
+                    <option value="medium" selected>🟡 Medium</option>
+                    <option value="low">🟢 Low</option>
+                  </select>
+                </div>
+              </div>
+
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                <div class="form-group">
+                  <label class="form-label">Assignee</label>
+                  <select id="create-issue-assignee" class="form-control">
+                    <!-- Populated dynamically -->
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Due Date</label>
+                  <input type="datetime-local" id="create-issue-due-date" class="form-control">
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Column: Search-Before-You-Solve Live KB Suggestions -->
+            <div>
+              <div class="filter-title" style="display: flex; align-items: center; gap: 0.4rem; color: var(--primary-600);">
+                <i class="bi bi-lightbulb"></i> Suggested KB Solutions
+              </div>
+              <p style="font-size: 0.75rem; color: var(--text-muted); margin-bottom: 0.75rem;">
+                As you type, matching Knowledge Base articles automatically appear here to help resolve issues faster.
+              </p>
+              <div id="live-kb-suggestions" class="kb-suggestions-panel">
+                <div style="font-size: 0.8rem; color: var(--text-muted); text-align: center; padding: 1rem;">
+                  Start typing title or description to see suggestions...
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="modal-footer" style="margin-top: 1.5rem; padding: 1rem 0 0 0;">
+            <button type="button" class="btn btn-secondary modal-close">Cancel</button>
+            <button type="submit" class="btn btn-primary" id="btn-submit-create-issue"><i class="bi bi-check-lg"></i> Create Ticket</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Convert Issue to KB Article Modal -->
+  <div class="modal-backdrop" id="modal-convert-kb">
+    <div class="modal-dialog" style="max-width: 720px;">
+      <div class="modal-header">
+        <h3 style="font-size: 1.15rem; font-weight: 700;"><i class="bi bi-journal-plus" style="color: var(--color-resolved);"></i> Convert Solved Issue to Knowledge Article</h3>
+        <button class="btn btn-subtle btn-sm modal-close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <form id="form-convert-kb">
+          <input type="hidden" id="convert-source-issue-id">
+          <div class="form-group">
+            <label class="form-label">Article Title</label>
+            <input type="text" id="convert-kb-title" class="form-control" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Category</label>
+            <select id="convert-kb-category" class="form-control"></select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Article Content (Markdown)</label>
+            <textarea id="convert-kb-body" class="form-control" rows="10" required></textarea>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary modal-close">Cancel</button>
+            <button type="submit" class="btn btn-primary"><i class="bi bi-journal-check"></i> Publish Article</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Root -->
+  <div id="toast-container"></div>
+
+  <!-- Application Scripts -->
+  <script src="assets/js/utils.js"></script>
+  <script src="assets/js/api.js"></script>
+  <script src="assets/js/auth.js"></script>
+  <script src="assets/js/charts.js"></script>
+  <script src="assets/js/dashboard.js"></script>
+  <script src="assets/js/issues.js"></script>
+  <script src="assets/js/knowledge.js"></script>
+  <script src="assets/js/productivity.js"></script>
+  <script src="assets/js/command-palette.js"></script>
+  <script src="assets/js/search.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
