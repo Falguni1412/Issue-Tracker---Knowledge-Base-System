@@ -7,3 +7,87 @@ INFO 2026-08-13 01:39:49,764 basehttp 19296 3932 "POST /api/auth/login/ HTTP/1.1
 INFO 2026-08-13 01:39:49,774 basehttp 19296 3932 "OPTIONS /api/dashboard/stats/ HTTP/1.1" 200 0
 INFO 2026-08-13 01:39:49,806 basehttp 19296 3932 "GET /api/dashboard/stats/ HTTP/1.1" 200 5374
 INFO 2026-08-13 01:40:00,322 basehttp 19296 3932 "GET /api/dashboard/stats/ HTTP/1.1" 200 5374
+INFO 2026-08-13 01:42:08,249 basehttp 19296 9108 "GET /api/docs/ HTTP/1.1" 200 4671
+INFO 2026-08-13 01:42:08,756 basehttp 19296 9108 "GET /api/schema/ HTTP/1.1" 200 163260
+WARNING 2026-08-13 01:42:12,911 exceptions 19296 22324 Client error 401: Authentication credentials were not provided.
+WARNING 2026-08-13 01:42:12,914 log 19296 22324 Unauthorized: /api/users/brief/
+WARNING 2026-08-13 01:42:12,915 basehttp 19296 22324 "GET /api/users/brief/ HTTP/1.1" 401 185
+INFO 2026-08-13 01:42:18,014 views 19296 14600 User logged in: falguni@nexus.io
+INFO 2026-08-13 01:42:18,017 basehttp 19296 14600 "POST /api/auth/login/ HTTP/1.1" 200 1014
+INFO 2026-08-13 01:42:49,371 basehttp 19296 3932 "OPTIONS /api/issues/categories/ HTTP/1.1" 200 0
+INFO 2026-08-13 01:42:49,373 basehttp 19296 6428 "OPTIONS /api/users/brief/ HTTP/1.1" 200 0
+WARNING 2026-08-13 01:42:49,381 exceptions 19296 6428 Client error 401: {'detail': ErrorDetail(string='User not found', code='authentication_failed'), 'code': ErrorDetail(string='user_not_found', code='authentication_failed')}
+WARNING 2026-08-13 01:42:49,382 exceptions 19296 3932 Client error 401: {'detail': ErrorDetail(string='User not found', code='authentication_failed'), 'code': ErrorDetail(string='user_not_found', code='authentication_failed')}
+WARNING 2026-08-13 01:42:49,383 log 19296 6428 Unauthorized: /api/issues/categories/
+WARNING 2026-08-13 01:42:49,384 log 19296 3932 Unauthorized: /api/users/brief/
+WARNING 2026-08-13 01:42:49,387 basehttp 19296 6428 "GET /api/issues/categories/ HTTP/1.1" 401 188
+WARNING 2026-08-13 01:42:49,387 basehttp 19296 3932 "GET /api/users/brief/ HTTP/1.1" 401 188
+INFO 2026-08-13 01:42:49,399 basehttp 19296 3932 "OPTIONS /api/auth/refresh/ HTTP/1.1" 200 0
+INFO 2026-08-13 01:42:49,399 basehttp 19296 6428 "OPTIONS /api/auth/refresh/ HTTP/1.1" 200 0
+ERROR 2026-08-13 01:42:49,412 exceptions 19296 3932 Unhandled exception: User matching query does not exist.
+Traceback (most recent call last):
+  File "C:\Users\falgu\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\views.py", line 506, in dispatch
+    response = handler(request, *args, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\falgu\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework_simplejwt\views.py", line 46, in post
+    serializer.is_valid(raise_exception=True)
+  File "C:\Users\falgu\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\serializers.py", line 223, in is_valid
+    self._validated_data = self.run_validation(self.initial_data)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\falgu\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\serializers.py", line 445, in run_validation
+    value = self.validate(value)
+            ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\falgu\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework_simplejwt\serializers.py", line 116, in validate
+    user := get_user_model().objects.get(
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\falgu\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\db\models\manager.py", line 87, in manager_method
+    return getattr(self.get_queryset(), name)(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\falgu\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\db\models\query.py", line 635, in get
+    raise self.model.DoesNotExist(
+apps.accounts.models.User.DoesNotExist: User matching query does not exist.
+ERROR 2026-08-13 01:42:49,417 exceptions 19296 6428 Unhandled exception: User matching query does not exist.
+Traceback (most recent call last):
+  File "C:\Users\falgu\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\views.py", line 506, in dispatch
+    response = handler(request, *args, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\falgu\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework_simplejwt\views.py", line 46, in post
+    serializer.is_valid(raise_exception=True)
+  File "C:\Users\falgu\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\serializers.py", line 223, in is_valid
+    self._validated_data = self.run_validation(self.initial_data)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\falgu\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\serializers.py", line 445, in run_validation
+    value = self.validate(value)
+            ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\falgu\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework_simplejwt\serializers.py", line 116, in validate
+    user := get_user_model().objects.get(
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\falgu\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\db\models\manager.py", line 87, in manager_method
+    return getattr(self.get_queryset(), name)(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\falgu\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\db\models\query.py", line 635, in get
+    raise self.model.DoesNotExist(
+apps.accounts.models.User.DoesNotExist: User matching query does not exist.
+ERROR 2026-08-13 01:42:49,443 log 19296 3932 Internal Server Error: /api/auth/refresh/
+ERROR 2026-08-13 01:42:49,446 log 19296 6428 Internal Server Error: /api/auth/refresh/
+ERROR 2026-08-13 01:42:49,446 basehttp 19296 3932 "POST /api/auth/refresh/ HTTP/1.1" 500 126
+ERROR 2026-08-13 01:42:49,447 basehttp 19296 6428 "POST /api/auth/refresh/ HTTP/1.1" 500 126
+WARNING 2026-08-13 01:42:49,466 exceptions 19296 3932 Client error 401: Authentication credentials were not provided.
+WARNING 2026-08-13 01:42:49,468 log 19296 3932 Unauthorized: /api/dashboard/stats/
+INFO 2026-08-13 01:42:49,468 basehttp 19296 6428 "OPTIONS /api/issues/?status=&priority=&category=&search=&is_overdue=false HTTP/1.1" 200 0
+WARNING 2026-08-13 01:42:49,471 basehttp 19296 3932 "GET /api/dashboard/stats/ HTTP/1.1" 401 185
+WARNING 2026-08-13 01:42:49,477 exceptions 19296 3932 Client error 401: Authentication credentials were not provided.
+WARNING 2026-08-13 01:42:49,478 log 19296 3932 Unauthorized: /api/issues/
+WARNING 2026-08-13 01:42:49,479 basehttp 19296 3932 "GET /api/issues/?status=&priority=&category=&search=&is_overdue=false HTTP/1.1" 401 185
+INFO 2026-08-13 01:42:54,223 basehttp 19296 3932 "OPTIONS /api/dashboard/team-workload/ HTTP/1.1" 200 0
+INFO 2026-08-13 01:42:54,224 basehttp 19296 6428 "OPTIONS /api/dashboard/trends/ HTTP/1.1" 200 0
+WARNING 2026-08-13 01:42:54,229 exceptions 19296 6428 Client error 401: Authentication credentials were not provided.
+WARNING 2026-08-13 01:42:54,231 exceptions 19296 3932 Client error 401: Authentication credentials were not provided.
+WARNING 2026-08-13 01:42:54,233 log 19296 6428 Unauthorized: /api/dashboard/team-workload/
+WARNING 2026-08-13 01:42:54,233 log 19296 3932 Unauthorized: /api/dashboard/trends/
+WARNING 2026-08-13 01:42:54,234 basehttp 19296 6428 "GET /api/dashboard/team-workload/ HTTP/1.1" 401 185
+WARNING 2026-08-13 01:42:54,235 basehttp 19296 3932 "GET /api/dashboard/trends/ HTTP/1.1" 401 185
+INFO 2026-08-13 01:43:09,627 views 19296 3932 User logged in: falguni@nexus.io
+INFO 2026-08-13 01:43:09,631 basehttp 19296 3932 "POST /api/auth/login/ HTTP/1.1" 200 1014
+INFO 2026-08-13 01:43:09,661 basehttp 19296 3932 "GET /api/dashboard/stats/ HTTP/1.1" 200 5502
+INFO 2026-08-13 01:43:24,547 basehttp 19296 3932 "GET /api/dashboard/stats/ HTTP/1.1" 200 5502
